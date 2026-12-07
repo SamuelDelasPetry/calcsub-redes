@@ -1,9 +1,5 @@
-FROM mcr.microsoft.com/openjdk/jdk:21-ubuntu
-VOLUME /tmp
-ARG JAVA_OPTS
-ENV JAVA_OPTS=$JAVA_OPTS
-COPY calcsubredes.jar calcsubredes.jar
-EXPOSE 3000
-ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar calcsubredes.jar"]
-# For Spring-Boot project, use the entrypoint below to reduce Tomcat startup time.
-#ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -Djava.security.egd=file:/dev/./urandom -jar calcsubredes.jar"]
+FROM eclipse-temurin:21-jdk
+WORKDIR /app
+COPY src/Main.java .
+RUN javac Main.java
+ENTRYPOINT ["java", "-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "Main"]
